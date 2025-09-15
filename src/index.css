@@ -1,6 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Travel Slider 커스텀 스타일 */
+.travel-slider .slick-prev:before,
+.travel-slider .slick-next:before {
+  display: none;
+}
+
+.travel-slider .slick-prev,
+.travel-slider .slick-next {
+  z-index: 20;
+}
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
