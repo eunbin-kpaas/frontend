@@ -64,7 +64,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             <ul className="space-y-3">
               <li>
                 <Link
-                  to="/auth/login"
+                  to="/my-plans"
                   onClick={onClose}
                   className="block text-gray-600 hover:text-gray-900"
                 >

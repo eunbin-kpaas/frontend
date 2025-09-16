@@ -7,6 +7,9 @@ import LoginPage from '../pages/auth/LoginPage'
 import RegisterPage from '../pages/auth/RegisterPage'
 import NotFoundPage from '../pages/NotFoundPage'
 import DestinationPage from '../pages/destination/DestinationPage'
+import TripPlanPage from '../pages/trip-plan/TripPlanPage'
+import MyPlansPage from '../pages/my-plans/MyPlansPage'
+import PlanDetailPage from '../pages/my-plans/PlanDetailPage'
 import { createElement } from 'react'
 
 export const routes: RouteObject[] = [
@@ -25,6 +28,18 @@ export const routes: RouteObject[] = [
           {
             path: 'destination/:regionId',
             element: createElement(DestinationPage)
+          },
+          {
+            path: 'trip-plan',
+            element: createElement(TripPlanPage)
+          },
+          {
+            path: 'my-plans',
+            element: createElement(MyPlansPage)
+          },
+          {
+            path: 'my-plans/:id',
+            element: createElement(PlanDetailPage)
           }
         ]
       },

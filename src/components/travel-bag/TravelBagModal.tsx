@@ -1,5 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTravelBag } from '../../contexts/TravelBagContext'
+import CalendarModal from '../trip-plan/CalendarModal'
 
 interface TravelItem {
   id: string
@@ -52,6 +54,12 @@ export default function TravelBagModal({
   isOpen,
   onClose,
 }: TravelBagModalProps) {
+  const navigate = useNavigate()
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+  const [tripDate, setTripDate] = useState({
+    tripStartDate: new Date().toISOString().split('T')[0],
+    tripEndDate: new Date(Date.now() + 86400000).toISOString().split('T')[0]
+  })
   const { getItemsByRegion, removeItem, clearBag, getTotalCount } =
     useTravelBag()
 
@@ -145,8 +153,7 @@ export default function TravelBagModal({
             <button
               className="w-full bg-gray-400 text-white py-3 px-4 rounded-lg font-medium hover:bg-gray-500 transition-colors"
               onClick={() => {
-                // TODO: 여행 계획 생성 페이지로 이동
-                console.log('여행 계획 생성하기')
+                setIsCalendarOpen(true)
               }}
             >
               여행 계획 짜러가기
@@ -154,6 +161,22 @@ export default function TravelBagModal({
           </div>
         )}
       </div>
+      
+      {/* 캠린더 모달 */}
+      {isCalendarOpen && (
+        <CalendarModal
+          isOpen={isCalendarOpen}
+          onClose={() => setIsCalendarOpen(false)}
+          tripDate={tripDate}
+          setTripDate={setTripDate}
+          onConfirm={(selectedDates) => {
+            setTripDate(selectedDates)
+            setIsCalendarOpen(false)
+            onClose()
+            navigate('/trip-plan', { state: { tripDate: selectedDates } })
+          }}
+        />
+      )}
     </div>
   )
 }

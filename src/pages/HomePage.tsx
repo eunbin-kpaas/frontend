@@ -5,7 +5,8 @@ import PopularDestinations from '../components/common/PopularDestinations'
 
 export default function HomePage() {
   return (
-    <div className="space-y-12">
+    <div className="container mx-auto px-4 py-8">
+      <div className="space-y-12">
       {/* Hero Section */}
       <section className="text-center pt-16 pb-5">
         <h1 className="text-3xl md:text-[40px] font-extrabold text-black-b1 mb-6">
@@ -27,6 +28,7 @@ export default function HomePage() {
       </div>
 
       <PopularDestinations />
+      </div>
     </div>
   )
 }

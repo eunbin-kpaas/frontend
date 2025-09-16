@@ -22,6 +22,11 @@ export default {
           dark: '#0a0a5c',
           reverse: '#ffff7f',
         },
+        second: {
+          basic: '#475569', // slate-600
+          hover: '#334155', // slate-700
+          light: '#64748b', // slate-500
+        },
       },
       fontSize: {
         logo: '28px',
